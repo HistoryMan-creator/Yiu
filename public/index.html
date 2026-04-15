@@ -236,6 +236,118 @@
         .example-box { background: #e0f2fe; border-left: 6px solid #0284c7; padding: 15px; border-radius: 0 15px 15px 0; margin-top: 15px; }
         .example-box h4 { color: #0369a1; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 900; }
         .example-box p { color: #0c4a6e; margin: 0; font-size: 16px; font-weight: 600; }
+
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+        @media (max-width: 1300px) {
+            .presentation {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            body {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .presentation {
+                overflow-y: auto;
+                height: 100vh;
+                display: block;
+            }
+            .slides-container {
+                height: auto;
+                min-height: 100vh;
+            }
+            .slide {
+                position: relative;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px 15px 100px 15px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+            }
+            .slide.active {
+                display: flex;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            h2.title {
+                font-size: 28px;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            h3 {
+                font-size: 20px;
+            }
+            p, li {
+                font-size: 16px;
+            }
+            .controls {
+                bottom: 15px;
+                right: 15px;
+                position: fixed;
+            }
+            .btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                border-radius: 15px;
+            }
+            .slide-counter {
+                bottom: 25px;
+                left: 15px;
+                font-size: 18px;
+                position: fixed;
+            }
+            .term-box {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            .meme-box {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            .meme-content {
+                font-size: 15px;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+            .drake-img {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            .drake-text {
+                font-size: 14px;
+                padding: 10px;
+            }
+            .quiz-container {
+                padding: 15px;
+            }
+            .quiz-question {
+                font-size: 18px;
+            }
+            .quiz-option {
+                font-size: 16px;
+                padding: 10px;
+            }
+            .match-container {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
@@ -299,8 +411,12 @@
                     </ul>
                 </div>
                 <div>
-                    <div class="meme-box" style="padding: 10px;">
-                        <img src="https://api.memegen.link/images/both/Первичная_социализация/Вторичная_социализация.jpg" alt="Мем про социализацию" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box">
+                        <div class="meme-tag">Жизненный мем</div>
+                        <div class="meme-content">
+                            <p>👶 <strong>Я в 5 лет:</strong> "Мама, а откуда берутся дети?" (Первичная социализация)</p>
+                            <p>👨‍🎓 <strong>Я в 18 лет:</strong> "Товарищ военком, а откуда берутся отсрочки?" (Вторичная социализация)</p>
+                        </div>
                     </div>
                     <div class="achtung" style="margin-top: 15px;">
                         <h4><i class="fa-solid fa-triangle-exclamation"></i> Ахтунг для ЕГЭ!</h4>
@@ -411,8 +527,12 @@
                             <td>Отражает суть, скрытые связи, абстрактность, опора на логику.</td>
                         </tr>
                     </table>
-                    <div class="meme-box" style="padding: 10px;">
-                        <img src="https://api.memegen.link/images/rollsafe/Если_запомнить_О-В-П_и_П-С-У/То_не_завалишь_тест.jpg" alt="Мем про познание" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box">
+                        <div class="meme-tag">Шпаргалка заклинаний</div>
+                        <div class="meme-content" style="text-align: center;">
+                            <p>✨ <strong>О-В-П</strong> и <strong>П-С-У</strong> ✨</p>
+                            <p style="font-size: 14px; font-weight: normal; margin-top: 5px;">Повторяй эту мантру перед тестом, и не перепутаешь ступени местами. Чувства — внешнее, Разум — внутреннее.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -476,8 +596,13 @@
                     </ul>
                 </div>
                 <div>
-                    <div class="meme-box" style="margin-top: 10px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/disastergirl/Социолог_изучает_революцию/Ограниченность_эксперимента.jpg" alt="Мем про социальное познание" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 10px;">
+                        <div class="meme-tag">Мем про эксперименты</div>
+                        <div class="meme-content" style="font-size: 15px;">
+                            <p>👨‍🔬 <strong>Физик:</strong> "Я столкнул два протона на скорости света, чтобы посмотреть, что будет!"</p>
+                            <p>👨‍🏫 <strong>Социолог:</strong> "Я хочу столкнуть две страны, чтобы изучить революцию..."</p>
+                            <p>👮‍♂️ <strong>ООН:</strong> "ДАЖЕ НЕ ДУМАЙ ОБ ЭТОМ!" (Ограниченность эксперимента)</p>
+                        </div>
                     </div>
                     <div class="achtung" style="margin-top: 15px;">
                         <h4><i class="fa-solid fa-triangle-exclamation"></i> Ахтунг для ЕГЭ!</h4>
@@ -512,8 +637,12 @@
                         <tr><td>🛠️ <strong>Труд</strong></td><td>Цель — практически полезный результат</td></tr>
                         <tr><td>💬 <strong>Общение</strong></td><td>Обмен информацией, эмоциями, идеями</td></tr>
                     </table>
-                    <div class="meme-box" style="margin-top: 10px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/doge/Целеполагание_только_у_человека/У_животных_инстинкты.jpg" alt="Мем про деятельность" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 10px;">
+                        <div class="meme-content" style="font-size: 15px;">
+                            🐶 *Собака бьет лапой по клавиатуре*<br>
+                            🗣️ "У нее есть цель написать код!"<br>
+                            👨‍🏫 <strong>ФИПИ:</strong> "Нет. Целеполагание (идеальный образ результата) присуще ТОЛЬКО человеку. У животных инстинкты."
+                        </div>
                     </div>
                 </div>
             </div>
@@ -542,8 +671,12 @@
                         <li><strong>Дедукция:</strong> от общего к частному (от правила к примеру).</li>
                         <li><strong>Индукция:</strong> от частных фактов к общему выводу.</li>
                     </ul>
-                    <div class="meme-box" style="padding: 10px;">
-                        <img src="https://api.memegen.link/images/philosoraptor/Если_Шерлок_использовал_дедукцию/То_почему_он_шел_от_частного_к_общему.jpg" alt="Мем про дедукцию" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box">
+                        <div class="meme-tag">Детективный мем</div>
+                        <div class="meme-content">
+                            <p>🕵️‍♂️ <strong>Шерлок Холмс:</strong> "Это элементарно, Ватсон! Я применил дедукцию."</p>
+                            <p>👨‍🎓 <strong>Ученик:</strong> "То есть ты по общим следам на одежде сделал вывод о частном факте его работы на заводе? Одобряю, ФИПИ тоже."</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -611,8 +744,11 @@
                         <p style="font-size: 22px; font-weight: bold; margin: 15px 0;">Свобода = Выбор + Необходимость + Ответственность</p>
                         <p style="font-style: italic;">"Свобода — это осознанная необходимость" (Спиноза/Маркс)</p>
                     </div>
-                    <div class="meme-box" style="margin-top: 20px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/morpheus/Что_если_я_скажу_тебе/Свобода_это_осознанная_необходимость.jpg" alt="Мем про свободу" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 20px;">
+                        <div class="meme-content">
+                            <p>💊 <strong>Морфеус:</strong> Синяя или красная таблетка?</p>
+                            <p>🕶️ <strong>Нео:</strong> Я делаю осознанный ВЫБОР (красная), беру ОТВЕТСТВЕННОСТЬ за последствия и понимаю НЕОБХОДИМОСТЬ спасти Зион. Я СВОБОДЕН.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -688,8 +824,12 @@
                         <li>Интегративная (сплочение общества).</li>
                         <li>Социализация (воспитание индивидов).</li>
                     </ol>
-                    <div class="meme-box" style="margin-top: 15px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/drake/Явная_функция_брака:_любовь_и_семья/Латентная_функция:_совместная_ипотека.jpg" alt="Мем про функции" style="width: 100%; border-radius: 15px; max-height: 200px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 15px;">
+                        <div class="meme-tag">Мем</div>
+                        <div class="meme-content">
+                            <p>💍 <strong>Явная функция брака:</strong> любовь, семья, продолжение рода.</p>
+                            <p>🏠 <strong>Латентная (скрытая) функция:</strong> совместная выплата ипотеки.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -767,8 +907,12 @@
                             <td><strong>Методы:</strong> абстрагирование, формализация, моделирование.</td>
                         </tr>
                     </table>
-                    <div class="meme-box" style="margin-top: 15px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/spiderman/Эмпирический_уровень/Теоретический_уровень.jpg" alt="Мем про науку" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 15px;">
+                        <div class="meme-tag">Мем</div>
+                        <div class="meme-content">
+                            <p>🕷️ <strong>Эмпирический уровень</strong> показывает пальцем на <strong>Теоретический уровень</strong>.</p>
+                            <p>Оба важны для науки, но один собирает факты, а другой их объясняет!</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -822,8 +966,12 @@
                     <p><strong>Признаки (№18):</strong> вера в сверхъестественное, наличие обрядов/культов, моральные заповеди.</p>
                     <p><strong>Мировые религии (их 3):</strong> Христианство, Ислам, Буддизм (эгалитарность, выход за пределы наций, огромное число верующих).</p>
                     <p><strong>Специфическая функция:</strong> <em>Компенсаторная (терапевтическая)</em> — снятие стресса, утешение в тяжелых ситуациях.</p>
-                    <div class="meme-box" style="margin-top: 15px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/fine/Завтра_ЕГЭ_по_обществознанию/Я,_использующий_компенсаторную_функцию_религии.jpg" alt="Мем про религию" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 15px;">
+                        <div class="meme-tag">Мем</div>
+                        <div class="meme-content">
+                            <p>🔥 <strong>Вокруг всё горит:</strong> Завтра ЕГЭ по обществознанию.</p>
+                            <p>🐶 <strong>Собака пьет чай:</strong> Я, использующий компенсаторную функцию религии (молюсь, чтобы попался легкий вариант).</p>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -938,8 +1086,12 @@
                         <li>📜 <strong>Реформа:</strong> целенаправленное преобразование одной сферы "сверху" (от государства).</li>
                         <li>🔥 <strong>Революция:</strong> коренной, скачкообразный переворот "снизу", затрагивающий все сферы.</li>
                     </ul>
-                    <div class="meme-box" style="margin-top: 15px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/disastergirl/Общественный_прогресс/Противоречивость_прогресса.jpg" alt="Мем про прогресс" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-top: 15px;">
+                        <div class="meme-tag">Мем</div>
+                        <div class="meme-content">
+                            <p>👧 <strong>Девочка на фоне пожара:</strong> Общественный прогресс.</p>
+                            <p>🔥 <strong>Горящий дом:</strong> Экология, мораль и традиционные ценности (Противоречивость прогресса).</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1003,8 +1155,12 @@
                     </ul>
                 </div>
                 <div>
-                    <div class="meme-box" style="margin-bottom: 20px; padding: 10px;">
-                        <img src="https://api.memegen.link/images/fine/This_is_fine/Глобальные_проблемы.jpg" alt="Мем про глобальные проблемы" style="width: 100%; border-radius: 15px; max-height: 180px; object-fit: contain;">
+                    <div class="meme-box" style="margin-bottom: 20px;">
+                        <div class="meme-tag">Мем</div>
+                        <div class="meme-content">
+                            <p>🐶 <strong>Собака в огне:</strong> "This is fine" (Это нормально).</p>
+                            <p>🔥 <strong>Огонь:</strong> Глобальные проблемы современности.</p>
+                        </div>
                     </div>
                     <div class="achtung">
                         <h4><i class="fa-solid fa-triangle-exclamation"></i> Ахтунг для ЕГЭ!</h4>

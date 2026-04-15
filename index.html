@@ -41,7 +41,8 @@
         /* КОНТЕЙНЕР ПРЕЗЕНТАЦИИ (16:9) */
         .presentation {
             position: relative;
-            width: 1280px;
+            width: 100%;
+            max-width: 1280px;
             height: 720px;
             background: var(--slide-bg);
             border-radius: 40px;
@@ -215,6 +216,19 @@
         .quiz-option.wrong { background: var(--danger); border-color: #d63031; color: white; }
         .quiz-feedback { margin-top: 15px; font-size: 18px; font-weight: bold; min-height: 24px; }
 
+        /* МНОЖЕСТВЕННЫЙ ВЫБОР */
+        .quiz-multi-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-multi-option { background: white; border: 2px solid var(--accent); padding: 15px; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
+        .quiz-multi-option.selected { background: #e0e7ff; border-color: var(--accent); }
+        .quiz-multi-option.correct { background: var(--success); border-color: #00b894; color: white; }
+        .quiz-multi-option.wrong { background: var(--danger); border-color: #d63031; color: white; }
+        .quiz-check-btn { margin-top: 15px; background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-size: 18px; cursor: pointer; font-weight: bold; }
+        .quiz-check-btn:hover { background: var(--accent-hover); }
+
+        /* ВВОД ТЕКСТА */
+        .quiz-input-container { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .quiz-input { padding: 10px 15px; font-size: 18px; border: 2px solid var(--accent); border-radius: 10px; outline: none; width: 60%; }
+
         /* СОПОСТАВЛЕНИЕ */
         .match-container { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; }
         .match-column { flex: 1; display: flex; flex-direction: column; gap: 10px; }
@@ -237,48 +251,89 @@
         .example-box h4 { color: #0369a1; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 900; }
         .example-box p { color: #0c4a6e; margin: 0; font-size: 16px; font-weight: 600; }
 
+        /* ЭКСПОРТ В PPTX (ПРИНУДИТЕЛЬНЫЙ ДЕСКТОП) */
+        body.export-mode .presentation {
+            width: 1280px !important;
+            max-width: none !important;
+            height: 720px !important;
+            border-radius: 40px !important;
+            border: 8px solid var(--accent) !important;
+            overflow: hidden !important;
+            display: flex !important;
+        }
+        body.export-mode .slides-container {
+            height: 100% !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+        }
+        body.export-mode .slide {
+            position: absolute !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            padding: 40px 50px !important;
+            display: flex !important;
+        }
+        body.export-mode .grid-2 {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            flex-direction: row !important;
+        }
+        body.export-mode h2.title { font-size: 40px !important; margin-bottom: 25px !important; padding-bottom: 15px !important; }
+        body.export-mode h3 { font-size: 24px !important; }
+        body.export-mode p, body.export-mode li { font-size: 18px !important; }
+        body.export-mode .term-box, body.export-mode .meme-box, body.export-mode .example-box { padding: 30px !important; border-radius: 30px !important; }
+        body.export-mode .meme-content { font-size: 17px !important; }
+        body.export-mode table { display: table !important; }
+        body.export-mode th, body.export-mode td { padding: 15px !important; font-size: 18px !important; }
+        body.export-mode .drake-img { width: 100px !important; height: 100px !important; font-size: 40px !important; }
+        body.export-mode .drake-text { font-size: 18px !important; padding: 15px !important; }
+        body.export-mode .quiz-container { padding: 30px !important; }
+        body.export-mode .quiz-question { font-size: 22px !important; }
+        body.export-mode .quiz-option { font-size: 18px !important; padding: 15px !important; }
+        body.export-mode .match-container { flex-direction: row !important; }
+
         /* МОБИЛЬНАЯ АДАПТАЦИЯ */
-        @media (max-width: 1300px) {
-            .presentation {
-                width: 100%;
-                height: 100vh;
-                border-radius: 0;
-                border: none;
-            }
+        @media (max-width: 900px) {
             body {
                 padding: 0;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .presentation {
+                align-items: flex-start;
                 overflow-y: auto;
-                height: 100vh;
-                display: block;
+            }
+            .presentation {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+                overflow: visible;
             }
             .slides-container {
                 height: auto;
                 min-height: 100vh;
+                overflow: visible;
             }
             .slide {
                 position: relative;
                 height: auto;
                 min-height: 100vh;
                 padding: 20px 15px 100px 15px;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
+                transform: none !important;
                 display: none;
             }
             .slide.active {
                 display: flex;
+                opacity: 1 !important;
+                visibility: visible !important;
             }
             .grid-2 {
                 grid-template-columns: 1fr;
                 gap: 20px;
+                display: flex;
+                flex-direction: column;
             }
             h2.title {
-                font-size: 28px;
+                font-size: 26px;
                 margin-bottom: 15px;
                 padding-bottom: 10px;
             }
@@ -292,6 +347,7 @@
                 bottom: 15px;
                 right: 15px;
                 position: fixed;
+                z-index: 1000;
             }
             .btn {
                 width: 50px;
@@ -304,12 +360,9 @@
                 left: 15px;
                 font-size: 18px;
                 position: fixed;
+                z-index: 1000;
             }
-            .term-box {
-                padding: 15px;
-                border-radius: 15px;
-            }
-            .meme-box {
+            .term-box, .meme-box, .example-box {
                 padding: 15px;
                 border-radius: 15px;
             }
@@ -612,6 +665,80 @@
             </div>
         </div>
 
+        <!-- СЛАЙД Q2.1: Одиночный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Познание (1/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Какой из уровней познания опирается на органы чувств?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Рациональный</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Чувственный</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Интуитивный</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Теоретический</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q2.2: Множественный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Познание (2/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Выберите формы рационального познания:</div>
+                <div class="quiz-multi-options">
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Понятие</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Ощущение</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Суждение</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Восприятие</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Умозаключение</div>
+                </div>
+                <button class="quiz-check-btn" onclick="checkMultiAnswer(this)">Проверить</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q2.3: Верно/Неверно -->
+        <div class="slide">
+            <h2 class="title">Практика: Познание (3/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Верно ли, что абсолютная истина — это исчерпывающее, достоверное знание о природе, человеке и обществе, которое не может быть опровергнуто?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Верно</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Неверно</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q2.4: Сопоставление -->
+        <div class="slide">
+            <h2 class="title">Практика: Познание (4/5)</h2>
+            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px;">Сопоставьте вид истины и её признак:</p>
+            <div class="match-container">
+                <div class="match-column" id="match-left-2">
+                    <div class="match-item" data-match="1">Абсолютная истина</div>
+                    <div class="match-item" data-match="2">Относительная истина</div>
+                </div>
+                <div class="match-column" id="match-right-2">
+                    <div class="match-item" data-match="2">Зависит от условий и уровня развития науки</div>
+                    <div class="match-item" data-match="1">Неизменное, раз и навсегда установленное знание</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q2.5: Ввод текста -->
+        <div class="slide">
+            <h2 class="title">Практика: Познание (5/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Вставьте термин: <br><br>Знание, не соответствующее предмету познания, но принимаемое за истину, называется ...</div>
+                <div class="quiz-input-container">
+                    <input type="text" class="quiz-input" placeholder="Введите термин...">
+                    <button class="quiz-check-btn" onclick="checkInputAnswer(this, 'заблуждение|заблуждением')" style="margin-top: 0;">Проверить</button>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
         <!-- СЛАЙД 8: Деятельность -->
         <div class="slide">
             <h2 class="title">8. Деятельность: структура и виды</h2>
@@ -751,6 +878,81 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q1.1: Одиночный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Человек (1/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Что из перечисленного относится к биологической природе человека?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Способность к целеполаганию</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Стремление к познанию мира</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Наличие инстинктов и рефлексов</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Членораздельная речь</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q1.2: Множественный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Человек (2/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Выберите верные суждения о социализации (выберите несколько):</div>
+                <div class="quiz-multi-options">
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">А) Социализация продолжается на протяжении всей жизни.</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Б) Агентами первичной социализации выступают СМИ и государство.</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">В) В процессе социализации происходит усвоение социальных норм.</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Г) Социализация завершается с получением паспорта.</div>
+                </div>
+                <button class="quiz-check-btn" onclick="checkMultiAnswer(this)">Проверить</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q1.3: Верно/Неверно -->
+        <div class="slide">
+            <h2 class="title">Практика: Человек (3/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Верно ли утверждение: "Потребность — это нужда человека в том, что составляет необходимое условие его существования"?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Верно</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Неверно</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q1.4: Сопоставление -->
+        <div class="slide">
+            <h2 class="title">Практика: Человек (4/5)</h2>
+            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px;">Сопоставьте вид деятельности и его характеристику:</p>
+            <div class="match-container">
+                <div class="match-column" id="match-left-1">
+                    <div class="match-item" data-match="1">Игра</div>
+                    <div class="match-item" data-match="2">Учение</div>
+                    <div class="match-item" data-match="3">Труд</div>
+                </div>
+                <div class="match-column" id="match-right-1">
+                    <div class="match-item" data-match="3">Направленность на практически полезный результат</div>
+                    <div class="match-item" data-match="1">Ориентация на сам процесс, а не на результат</div>
+                    <div class="match-item" data-match="2">Целенаправленное получение новых знаний</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q1.5: Ввод текста -->
+        <div class="slide">
+            <h2 class="title">Практика: Человек (5/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Вставьте пропущенное слово: <br><br>«... — это специфический вид человеческой активности, направленный на преобразование окружающего мира и самого себя».</div>
+                <div class="quiz-input-container">
+                    <input type="text" class="quiz-input" placeholder="Введите термин...">
+                    <button class="quiz-check-btn" onclick="checkInputAnswer(this, 'деятельность|деятельность.')" style="margin-top: 0;">Проверить</button>
+                </div>
+                <div class="quiz-feedback"></div>
             </div>
         </div>
 
@@ -1021,6 +1223,82 @@
             </div>
         </div>
 
+        <!-- СЛАЙД Q3.1: Одиночный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Духовная сфера (1/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Какая функция науки проявляется в объяснении устройства мира?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Прогностическая</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Познавательно-объяснительная</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Социальная</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Производственная</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q3.2: Множественный выбор -->
+        <div class="slide">
+            <h2 class="title">Практика: Духовная сфера (2/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Выберите признаки массовой культуры:</div>
+                <div class="quiz-multi-options">
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Коммерческий характер</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Сложность содержания</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Развлекательная направленность</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Стандартизация контента</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Анонимность творцов</div>
+                </div>
+                <button class="quiz-check-btn" onclick="checkMultiAnswer(this)">Проверить</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q3.3: Верно/Неверно -->
+        <div class="slide">
+            <h2 class="title">Практика: Духовная сфера (3/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Верно ли, что мораль опирается на силу государственного принуждения?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Верно</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Неверно (опирается на совесть и общественное мнение)</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q3.4: Сопоставление -->
+        <div class="slide">
+            <h2 class="title">Практика: Духовная сфера (4/5)</h2>
+            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px;">Сопоставьте форму культуры и её признак:</p>
+            <div class="match-container">
+                <div class="match-column" id="match-left-3">
+                    <div class="match-item" data-match="1">Религия</div>
+                    <div class="match-item" data-match="2">Искусство</div>
+                    <div class="match-item" data-match="3">Наука</div>
+                </div>
+                <div class="match-column" id="match-right-3">
+                    <div class="match-item" data-match="3">Объективность и доказательность</div>
+                    <div class="match-item" data-match="1">Вера в сверхъестественное</div>
+                    <div class="match-item" data-match="2">Чувственно-образное отражение мира</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q3.5: Ввод текста -->
+        <div class="slide">
+            <h2 class="title">Практика: Духовная сфера (5/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Вставьте термин: <br><br>Целенаправленный процесс получения знаний, умений и навыков, а также воспитания в интересах человека, общества и государства — это ...</div>
+                <div class="quiz-input-container">
+                    <input type="text" class="quiz-input" placeholder="Введите термин...">
+                    <button class="quiz-check-btn" onclick="checkInputAnswer(this, 'образование')" style="margin-top: 0;">Проверить</button>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
         <!-- СЛАЙД 19: Типы обществ -->
         <div class="slide">
             <h2 class="title">19. Типы обществ (Исторический процесс)</h2>
@@ -1170,75 +1448,86 @@
             </div>
         </div>
 
-    </div>
-
-        <!-- СЛАЙД 23: Интерактив 1 -->
+        <!-- СЛАЙД Q4.1: Одиночный выбор -->
         <div class="slide">
-            <h2 class="title">Интерактив: Проверь себя!</h2>
+            <h2 class="title">Практика: Общество (1/5)</h2>
             <div class="quiz-container">
-                <div class="quiz-question">Какой из перечисленных признаков характеризует общество как систему?</div>
+                <div class="quiz-question">Что из перечисленного является признаком постиндустриального общества?</div>
                 <div class="quiz-options">
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Неизменность во времени</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, true)">Наличие подсистем и элементов</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Обособленность от природы</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Материальная сущность</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Преобладание сельского хозяйства</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Появление массовой культуры</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Выдвижение на первый план сферы услуг и информации</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Сословная структура общества</div>
                 </div>
                 <div class="quiz-feedback"></div>
             </div>
         </div>
 
-        <!-- СЛАЙД 24: Интерактив 2 -->
+        <!-- СЛАЙД Q4.2: Множественный выбор -->
         <div class="slide">
-            <h2 class="title">Интерактив: Проверь себя!</h2>
+            <h2 class="title">Практика: Общество (2/5)</h2>
             <div class="quiz-container">
-                <div class="quiz-question">Что из перечисленного относится к эмпирическому (чувственному) уровню познания?</div>
+                <div class="quiz-question">Выберите глобальные проблемы современности:</div>
+                <div class="quiz-multi-options">
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Экологический кризис</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Снижение инфляции в отдельной стране</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Угроза мировой ядерной войны</div>
+                    <div class="quiz-multi-option" data-correct="true" onclick="toggleMultiOption(this)">Проблема "Север-Юг"</div>
+                    <div class="quiz-multi-option" data-correct="false" onclick="toggleMultiOption(this)">Переход к рыночной экономике</div>
+                </div>
+                <button class="quiz-check-btn" onclick="checkMultiAnswer(this)">Проверить</button>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q4.3: Верно/Неверно -->
+        <div class="slide">
+            <h2 class="title">Практика: Общество (3/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Верно ли, что общество является динамичной системой, способной к саморазвитию?</div>
                 <div class="quiz-options">
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Выдвижение гипотезы</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Формулирование понятия</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, true)">Восприятие формы предмета</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Логическое умозаключение</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Верно</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Неверно</div>
                 </div>
                 <div class="quiz-feedback"></div>
             </div>
         </div>
 
-        <!-- СЛАЙД 25: Интерактив 3 -->
+        <!-- СЛАЙД Q4.4: Сопоставление -->
         <div class="slide">
-            <h2 class="title">Интерактив: Проверь себя!</h2>
-            <div class="quiz-container">
-                <div class="quiz-question">Верны ли следующие суждения об истине? А) Истина всегда объективна. Б) Относительная истина может быть опровергнута в будущем.</div>
-                <div class="quiz-options">
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Верно только А</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Верно только Б</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, true)">Верны оба суждения</div>
-                    <div class="quiz-option" onclick="checkAnswer(this, false)">Оба суждения неверны</div>
-                </div>
-                <div class="quiz-feedback"></div>
-            </div>
-        </div>
-
-        <!-- СЛАЙД 26: Сопоставление -->
-        <div class="slide">
-            <h2 class="title">Интерактив: Сопоставление</h2>
-            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px;">Соедини вид культуры с её характеристикой (нажми на элемент слева, затем справа):</p>
+            <h2 class="title">Практика: Общество (4/5)</h2>
+            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px;">Сопоставьте социальный институт и сферу общественной жизни:</p>
             <div class="match-container">
-                <div class="match-column" id="match-left">
-                    <div class="match-item" data-match="1">Элитарная культура</div>
-                    <div class="match-item" data-match="2">Массовая культура</div>
-                    <div class="match-item" data-match="3">Народная культура</div>
+                <div class="match-column" id="match-left-4">
+                    <div class="match-item" data-match="1">Государство</div>
+                    <div class="match-item" data-match="2">Семья</div>
+                    <div class="match-item" data-match="3">Банк</div>
                 </div>
-                <div class="match-column" id="match-right">
-                    <div class="match-item" data-match="3">Анонимность творцов</div>
-                    <div class="match-item" data-match="1">Сложность содержания</div>
-                    <div class="match-item" data-match="2">Коммерческая направленность</div>
+                <div class="match-column" id="match-right-4">
+                    <div class="match-item" data-match="3">Экономическая сфера</div>
+                    <div class="match-item" data-match="1">Политическая сфера</div>
+                    <div class="match-item" data-match="2">Социальная сфера</div>
                 </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД Q4.5: Ввод текста -->
+        <div class="slide">
+            <h2 class="title">Практика: Общество (5/5)</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Вставьте термин: <br><br>Процесс всемирной экономической, политической и культурной интеграции и унификации называется ...</div>
+                <div class="quiz-input-container">
+                    <input type="text" class="quiz-input" placeholder="Введите термин...">
+                    <button class="quiz-check-btn" onclick="checkInputAnswer(this, 'глобализация|глобализацией')" style="margin-top: 0;">Проверить</button>
+                </div>
+                <div class="quiz-feedback"></div>
             </div>
         </div>
 
     </div>
 
     <!-- UI УПРАВЛЕНИЯ -->
-    <div class="slide-counter"><span id="current">1</span> / <span id="total">18</span></div>
+    <div class="slide-counter"><span id="current">1</span> / <span id="total">42</span></div>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
     
     <div class="controls">
@@ -1335,54 +1624,124 @@
         }
     };
 
-    // ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ: Сопоставление
-    let selectedLeft = null;
-    let selectedRight = null;
+    // ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ: Множественный выбор
+    window.toggleMultiOption = function(element) {
+        const container = element.closest('.quiz-container');
+        if (container.classList.contains('answered')) return;
+        element.classList.toggle('selected');
+    };
 
-    const leftItems = document.querySelectorAll('#match-left .match-item');
-    const rightItems = document.querySelectorAll('#match-right .match-item');
-
-    function handleMatchClick(e, side) {
-        const item = e.target;
-        if (item.classList.contains('matched')) return;
-
-        if (side === 'left') {
-            if (selectedLeft) selectedLeft.classList.remove('selected');
-            selectedLeft = item;
-            selectedLeft.classList.add('selected');
-        } else {
-            if (selectedRight) selectedRight.classList.remove('selected');
-            selectedRight = item;
-            selectedRight.classList.add('selected');
-        }
-
-        if (selectedLeft && selectedRight) {
-            if (selectedLeft.dataset.match === selectedRight.dataset.match) {
-                selectedLeft.classList.remove('selected');
-                selectedRight.classList.remove('selected');
-                selectedLeft.classList.add('matched');
-                selectedRight.classList.add('matched');
-                selectedLeft = null;
-                selectedRight = null;
+    window.checkMultiAnswer = function(btn) {
+        const container = btn.closest('.quiz-container');
+        if (container.classList.contains('answered')) return;
+        
+        const options = container.querySelectorAll('.quiz-multi-option');
+        const feedback = container.querySelector('.quiz-feedback');
+        let allCorrect = true;
+        let anyWrong = false;
+        
+        options.forEach(opt => {
+            const isSelected = opt.classList.contains('selected');
+            const isCorrectOption = opt.dataset.correct === 'true';
+            
+            if (isCorrectOption) {
+                opt.classList.add('correct');
+                if (!isSelected) allCorrect = false;
             } else {
-                selectedLeft.classList.add('error');
-                selectedRight.classList.add('error');
-                setTimeout(() => {
-                    if(selectedLeft) {
-                        selectedLeft.classList.remove('error', 'selected');
-                        selectedLeft = null;
-                    }
-                    if(selectedRight) {
-                        selectedRight.classList.remove('error', 'selected');
-                        selectedRight = null;
-                    }
-                }, 400);
+                if (isSelected) {
+                    opt.classList.add('wrong');
+                    anyWrong = true;
+                }
+            }
+        });
+        
+        container.classList.add('answered');
+        
+        if (allCorrect && !anyWrong) {
+            feedback.textContent = '✅ Абсолютно верно!';
+            feedback.style.color = 'var(--success)';
+        } else {
+            feedback.textContent = '❌ Есть ошибки. Правильные ответы выделены зеленым.';
+            feedback.style.color = 'var(--danger)';
+        }
+    };
+
+    // ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ: Ввод текста
+    window.checkInputAnswer = function(btn, correctAnswer) {
+        const container = btn.closest('.quiz-container');
+        if (container.classList.contains('answered')) return;
+        
+        const input = container.querySelector('.quiz-input');
+        const feedback = container.querySelector('.quiz-feedback');
+        const userAnswer = input.value.trim().toLowerCase();
+        const correctAnswers = correctAnswer.split('|').map(s => s.toLowerCase());
+        
+        container.classList.add('answered');
+        input.disabled = true;
+        
+        if (correctAnswers.includes(userAnswer)) {
+            input.style.borderColor = 'var(--success)';
+            input.style.backgroundColor = '#e6fffa';
+            feedback.textContent = '✅ Верно!';
+            feedback.style.color = 'var(--success)';
+        } else {
+            input.style.borderColor = 'var(--danger)';
+            input.style.backgroundColor = '#ffebee';
+            feedback.textContent = `❌ Неверно. Правильный ответ: ${correctAnswers[0]}`;
+            feedback.style.color = 'var(--danger)';
+        }
+    };
+
+    // ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ: Сопоставление
+    document.querySelectorAll('.match-container').forEach(container => {
+        let selectedLeft = null;
+        let selectedRight = null;
+
+        const leftItems = container.querySelectorAll('.match-column:first-child .match-item');
+        const rightItems = container.querySelectorAll('.match-column:last-child .match-item');
+
+        function handleMatchClick(e, side) {
+            const item = e.target;
+            if (item.classList.contains('matched')) return;
+
+            if (side === 'left') {
+                if (selectedLeft) selectedLeft.classList.remove('selected');
+                selectedLeft = item;
+                selectedLeft.classList.add('selected');
+            } else {
+                if (selectedRight) selectedRight.classList.remove('selected');
+                selectedRight = item;
+                selectedRight.classList.add('selected');
+            }
+
+            if (selectedLeft && selectedRight) {
+                if (selectedLeft.dataset.match === selectedRight.dataset.match) {
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    selectedLeft.classList.add('matched');
+                    selectedRight.classList.add('matched');
+                    selectedLeft = null;
+                    selectedRight = null;
+                } else {
+                    selectedLeft.classList.add('error');
+                    selectedRight.classList.add('error');
+                    setTimeout(() => {
+                        if(selectedLeft) {
+                            selectedLeft.classList.remove('error', 'selected');
+                            selectedLeft = null;
+                        }
+                        if(selectedRight) {
+                            selectedRight.classList.remove('error', 'selected');
+                            selectedRight = null;
+                        }
+                    }, 400);
+                }
             }
         }
-    }
 
-    leftItems.forEach(item => item.addEventListener('click', (e) => handleMatchClick(e, 'left')));
-    rightItems.forEach(item => item.addEventListener('click', (e) => handleMatchClick(e, 'right')));
+        leftItems.forEach(item => item.addEventListener('click', (e) => handleMatchClick(e, 'left')));
+        rightItems.forEach(item => item.addEventListener('click', (e) => handleMatchClick(e, 'right')));
+    });
 
     // ЛОГИКА СКАЧИВАНИЯ В PPTX
     const downloadBtn = document.getElementById('downloadBtn');
@@ -1390,6 +1749,9 @@
         const originalIcon = downloadBtn.innerHTML;
         downloadBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
         downloadBtn.disabled = true;
+
+        // Включаем режим экспорта для принудительного десктопного вида
+        document.body.classList.add('export-mode');
 
         try {
             let pres = new PptxGenJS();
@@ -1404,9 +1766,11 @@
                         s.style.opacity = '1';
                         s.style.visibility = 'visible';
                         s.style.transform = 'scale(1)';
+                        s.style.display = 'flex';
                     } else {
                         s.style.opacity = '0';
                         s.style.visibility = 'hidden';
+                        s.style.display = 'none';
                     }
                 });
 
@@ -1416,7 +1780,9 @@
                 const canvas = await html2canvas(slides[i], {
                     scale: 2,
                     backgroundColor: '#FFFFFF',
-                    logging: false
+                    logging: false,
+                    windowWidth: 1280,
+                    windowHeight: 720
                 });
 
                 const imgData = canvas.toDataURL('image/png');
@@ -1429,6 +1795,7 @@
                 s.style.opacity = '';
                 s.style.visibility = '';
                 s.style.transform = '';
+                s.style.display = '';
             });
             currentSlide = originalSlide;
             updatePresentation();
@@ -1438,6 +1805,7 @@
             console.error("Ошибка при создании презентации: ", err);
             alert("Произошла ошибка при скачивании презентации.");
         } finally {
+            document.body.classList.remove('export-mode');
             downloadBtn.innerHTML = originalIcon;
             downloadBtn.disabled = false;
         }
